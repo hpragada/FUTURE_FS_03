@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<title>Rika Noir Menu</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+<style>
+:root{
+  --gold:#d4af37;
+  --bg:#0a0a0a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:var(--bg);
+  color:#eee;
+  overflow-x:hidden;
+}
+
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+}
+.logo{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-shadow:0 0 10px var(--gold),0 0 25px var(--gold);
+}
+.nav-links a{
+  color:#bbb;margin-left:25px;text-decoration:none;
+  transition:.3s;
+}
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+align-items:center;
+}
+
+.reserve-btn{
+  background: #d4af37;
+  color: black;
+  padding: 8px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+
+.profile-menu{
+position:relative;
+}
+
+.profile-header{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.dropdown-menu{
+display:none;
+position:absolute;
+top:45px;
+right:0;
+background:#111;
+padding:12px;
+border-radius:10px;
+min-width:150px;
+}
+
+.dropdown-menu a{
+display:block;
+color:white;
+text-decoration:none;
+margin:8px 0;
+}
+
+.dropdown-menu.show{
+display:block;
+}
+.navbar{
+height:80px;
+}
+
+.hero{
+padding-top:80px;
+}
+
+.logo img{
+height:120px;
+}
+.nav-right{
+display:flex;
+align-items:center;
+gap:20px;
+flex-shrink:0; /* 🔥 prevents hiding */
+}
+
+
+/* BACKGROUND VIDEO */
+
+.bg-video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+/* KEEP STRUCTURE BUT REMOVE EFFECT */
+
+.header{
+width:100%;
+}
+
+/* TITLE */
+.menu-title{
+margin-top:120px;
+margin-bottom:40px;
+font-size:40px;
+font-family:'Playfair Display';
+text-align:center;
+}
+
+/* MENU ROW */
+
+.menu{
+display:flex;
+gap:40px;
+justify-content:center;
+align-items:center;
+width:100%;
+transition:transform .5s ease;
+}
+
+/* CARD */
+
+.card{
+width:260px;
+background:#1a1a1a;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.35s;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h2{
+text-align:center;
+padding:15px;
+color:#d4a373;
+}
+
+/* NETFLIX HOVER */
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 15px 40px rgba(0,0,0,.9);
+}
+
+/* DARK OTHER CARDS */
+
+.card.dim{
+filter:brightness(25%);
+transform:scale(.95);
+}
+
+/* SELECTED CARD */
+
+.card.active{
+transform:scale(1.18);
+box-shadow:0 20px 60px rgba(0,0,0,1);
+z-index:5;
+}
+
+/* BLUR BACKGROUND */
+
+.blur-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+backdrop-filter:blur(10px);
+opacity:0;
+transition:.5s;
+pointer-events:none;
+}
+
+.blur-bg.active{
+opacity:1;
+}
+.cart-icon{
+position:relative;
+font-size:22px;
+text-decoration:none;
+color:white;
+}
+
+#cartCount{
+position:absolute;
+top:-8px;
+right:-10px;
+background:#d4af37;
+color:black;
+font-size:12px;
+padding:3px 7px;
+border-radius:50%;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<video autoplay muted loop class="bg-video">
+<source src="menu bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="blur-bg"></div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+
+<nav class="navbar">
+
+<div class="logo">
+  <img src="logo.png" alt="Rika Noir Logo">
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reservation.html">Booking</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-right">
+
+<a href="cart.html" class="cart-icon">
+🛒
+<span id="cartCount">0</span>
+</a>
+<button class="reserve-btn" onclick="reserveTable()">🍽 Reserve</button>
+
+<div class="profile-menu">
+
+<div class="profile-header" onclick="toggleMenu()">
+<div class="user-avatar">👤</div>
+<span class="user-name">Guest</span>
+<span class="arrow">▼</span>
+</div>
+
+<div class="dropdown-menu" id="dropdownMenu">
+<a href="profile.html">👤 My Profile</a>
+<a href="cart.html">🧾 My Orders</a>
+<a href="reservation.html">🍽 Reservations</a>
+<hr>
+<a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+</div>
+
+</div>
+
+
+</nav>
+
+
+</header>
+
+<h1 class="menu-title">Our Menu</h1>
+
+<div class="menu">
+
+<div class="card" data-link="latte.html">
+<img src="latte.png">
+<h2>Latte</h2>
+</div>
+
+<div class="card" data-link="desert.html">
+<img src="desert.png">
+<h2>Deserts</h2>
+</div>
+
+<div class="card" data-link="milkshake.html">
+<img src="milkshake.jpg">
+<h2>Milkshakes</h2>
+</div>
+
+</div>
+
+<script>
+/* CARD CLICK ANIMATION + REDIRECT */
+
+const cards = document.querySelectorAll(".card");
+const blur = document.querySelector(".blur-bg");
+
+cards.forEach(card => {
+
+  card.addEventListener("click", () => {
+
+    let url = card.getAttribute("data-link");
+
+    blur.classList.add("active");
+
+    cards.forEach(c => {
+      if(c !== card){
+        c.classList.add("dim");
+      }
+    });
+
+    card.classList.add("active");
+
+    setTimeout(() => {
+      window.location.href = url;
+    }, 1000);
+
+  });
+
+});
+
+
+/* PARALLAX EFFECT */
+
+let menu = document.querySelector(".menu");
+
+document.addEventListener("mousemove", (e) => {
+
+  let move = (e.clientX / window.innerWidth - 0.5) * 40;
+  menu.style.transform = `translateX(${move}px)`;
+
+});
+
+
+/* RESERVE BUTTON */
+
+function reserveTable(){
+  alert("Please Sign In First To Reserve a Table");
+  window.location.href = "signin.html";
+}
+
+
+/* DROPDOWN MENU */
+
+function toggleMenu(){
+  document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+
+/* LOGOUT */
+
+function logout(){
+  localStorage.removeItem("user");
+  location.href="signin.html";
+}
+
+
+/* CLOSE DROPDOWN WHEN CLICK OUTSIDE */
+
+window.onclick = function(e){
+  if(!e.target.closest(".profile-menu")){
+    let menu = document.getElementById("dropdownMenu");
+    if(menu) menu.classList.remove("show");
+  }
+}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "rika-noir.firebaseapp.com",
+  projectId: "rika-noir",
+};
+
+const app = initializeApp(firebaseConfig);
+window.db = getFirestore(app);
+</script>
+<script>
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let count = cart.length;
+
+let el = document.getElementById("cartCount");
+if(el){
+el.innerText = count;
+}
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>

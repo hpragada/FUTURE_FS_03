@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rika Noir</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">
+  <img src="logo.png" alt="Rika Noir Logo">
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reservation.html">Booking</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-right">
+
+<a href="cart.html" class="cart-icon">
+🛒
+<span id="cartCount">0</span>
+</a>
+
+<!-- ✅ FIXED RESERVE BUTTON -->
+<a href="contact.html" class="reserve-btn">🍽 Reserve</a>
+
+<div class="profile-menu">
+
+<div class="profile-header" onclick="toggleMenu()">
+<div class="user-avatar">👤</div>
+<span class="user-name">Guest</span>
+<span class="arrow">▼</span>
+</div>
+
+<div class="dropdown-menu" id="dropdownMenu">
+<a href="profile.html">👤 My Profile</a>
+<a href="cart.html">🧾 My Orders</a>
+<a href="reservation.html">🍽 Reservations</a>
+<hr>
+<a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="overlay">
+
+<h2>Where Taste Meets Art</h2>
+
+<p>Crafted cuisine. Thoughtful ambience. Unforgettable evenings.</p>
+
+<div class="hero-buttons">
+
+<!-- ✅ FIXED BUTTON -->
+<a href="contact.html" class="primary-btn">Reserve a Table</a>
+
+<a href="menu.html" class="secondary-btn">View Full Menu</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COMMON JS -->
+<script>
+function toggleMenu(){
+document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+function logout(){
+localStorage.removeItem("user");
+location.href="signin.html";
+}
+
+/* CLOSE DROPDOWN */
+window.onclick = function(e){
+if(!e.target.closest(".profile-menu")){
+let menu=document.getElementById("dropdownMenu");
+if(menu) menu.classList.remove("show");
+}
+}
+
+/* ACTIVE NAV */
+let links = document.querySelectorAll(".nav-links a");
+let current = location.pathname.split("/").pop();
+
+links.forEach(link=>{
+if(link.getAttribute("href") === current){
+link.style.color = "#d4af37";
+}
+});
+
+</script>
+<script>
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let count = cart.length;
+
+let el = document.getElementById("cartCount");
+if(el){
+el.innerText = count;
+}
+}
+
+updateCartCount();
+</script>
+
+<script src="script.js"></script>
+<script type="module" src="auth-check.js"></script>
+
+</body>
+</html>

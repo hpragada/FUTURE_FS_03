@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Rika Noir | Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#0b0b0b;
+color:white;
+padding:40px;
+}
+
+.title{
+font-family:'Playfair Display';
+font-size:40px;
+color:#d4af37;
+margin-bottom:30px;
+}
+
+.cart-container{
+max-width:900px;
+margin:auto;
+}
+
+.item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#151515;
+padding:18px;
+border-radius:12px;
+margin-bottom:15px;
+transition:.3s;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.item:hover{
+transform:scale(1.02);
+box-shadow:0 10px 30px rgba(0,0,0,.6);
+}
+
+.item-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.item img{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:10px;
+border:1px solid rgba(212,175,55,0.3);
+}
+
+.item-name{
+font-size:16px;
+font-weight:500;
+}
+
+.flavor{
+font-size:13px;
+color:#aaa;
+}
+
+.price{
+color:#d4af37;
+font-weight:500;
+}
+
+.remove{
+background:#222;
+border:none;
+color:#ff6b6b;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+margin-left:15px;
+}
+
+.total-box{
+margin-top:30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:22px;
+}
+
+.checkout-btn{
+margin-top:20px;
+width:100%;
+padding:16px;
+font-size:16px;
+background:linear-gradient(135deg,#d4af37,#c9a227);
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+}
+
+.empty{
+color:#888;
+margin-top:40px;
+font-size:18px;
+text-align:center;
+}
+
+/* 🔥 PAYMENT POPUP */
+.payment-modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.payment-box{
+background:#111;
+padding:30px;
+border-radius:15px;
+text-align:center;
+width:300px;
+}
+
+.pay-option{
+background:#222;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+cursor:pointer;
+}
+
+.pay-option:hover{
+background:#d4af37;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cart-container">
+
+<div class="title">Your Cart</div>
+
+<div id="cartItems"></div>
+
+<div class="total-box">
+<span>Total</span>
+<span id="total">₹0</span>
+</div>
+
+<button class="checkout-btn" onclick="checkout()">
+Checkout
+</button>
+
+</div>
+
+<!-- 💳 PAYMENT POPUP -->
+<div id="paymentModal" class="payment-modal">
+
+<div class="payment-box">
+
+<h2>Select Payment</h2>
+
+<div class="pay-option" onclick="selectPayment('PhonePe')">📱 PhonePe</div>
+<div class="pay-option" onclick="selectPayment('Paytm')">💰 Paytm</div>
+<div class="pay-option" onclick="selectPayment('GPay')">🟢 GPay</div>
+
+<button onclick="confirmPayment()" style="margin-top:10px;padding:10px;width:100%;background:#d4af37;border:none;">
+Pay Now
+</button>
+
+</div>
+</div>
+
+<!-- 🔥 CART UI SCRIPT -->
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+let container = document.getElementById("cartItems")
+let total = 0
+
+function getImage(itemName){
+
+let name = itemName.toLowerCase()
+
+if(name.includes("latte")) return "latte.png"
+if(name.includes("milk")) return "milkshake.jpg"
+if(name.includes("dessert") || name.includes("brownie")) return "desert.png"
+
+return "latte.png"
+}
+
+function renderCart(){
+
+container.innerHTML=""
+total=0
+
+if(cart.length===0){
+container.innerHTML="<div class='empty'>Your cart is empty 🛒</div>"
+document.getElementById("total").innerText="₹0"
+return
+}
+
+cart.forEach((item,index)=>{
+
+let div=document.createElement("div")
+div.className="item"
+
+div.innerHTML=`
+<div class="item-left">
+<img src="${getImage(item.item)}">
+<div>
+<div class="item-name">${item.item}</div>
+<div class="flavor">${item.flavor || ''}</div>
+</div>
+</div>
+
+<div>
+<span class="price">₹${item.price}</span>
+<button class="remove" onclick="removeItem(${index})">Remove</button>
+</div>
+`
+
+container.appendChild(div)
+total += Number(item.price)
+
+})
+
+document.getElementById("total").innerText="₹"+total
+}
+
+function removeItem(index){
+cart.splice(index,1)
+localStorage.setItem("cart",JSON.stringify(cart))
+renderCart()
+}
+
+renderCart()
+
+</script>
+
+<!-- 🔥 FIREBASE -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey:"AIzaSyAyKFb5ZONZV0pcUhUX2VgoM4zZ_OgxKqY",
+authDomain:"rika-noir.firebaseapp.com",
+projectId:"rika-noir"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+window.placeOrder = async function(cart){
+
+let user = auth.currentUser;
+
+if(!user){
+alert("Login required ❌");
+return;
+}
+
+await addDoc(collection(db,"orders"),{
+userId: user.uid,
+email: user.email,
+items: cart,
+total: cart.reduce((sum,i)=>sum+i.price,0),
+createdAt: new Date()
+});
+
+alert("Order placed ☕🔥");
+localStorage.removeItem("cart");
+location.reload();
+
+}
+
+</script>
+
+<!-- 🔥 PAYMENT LOGIC -->
+<script>
+
+let selectedMethod="";
+
+function selectPayment(method){
+selectedMethod=method;
+alert(method+" selected");
+}
+
+function confirmPayment(){
+
+if(!selectedMethod){
+alert("Select payment method 😤");
+return;
+}
+
+// save order
+if(typeof placeOrder === "function"){
+placeOrder(cart);
+}else{
+localStorage.removeItem("cart");
+location.reload();
+}
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+alert("Cart is empty ❌");
+return;
+}
+
+document.getElementById("paymentModal").style.display="flex";
+
+}
+
+</script>
+
+</body>
+</html>

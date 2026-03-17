@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rika Noir | Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#0a0a0a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* CARD */
+
+.profile-card{
+width:420px;
+background:rgba(15,15,15,0.95);
+border-radius:20px;
+padding:30px;
+text-align:center;
+box-shadow:0 30px 80px rgba(0,0,0,0.8);
+position:relative;
+}
+
+/* BACK */
+
+.back-btn{
+position:absolute;
+top:15px;
+left:15px;
+color:#aaa;
+cursor:pointer;
+font-size:18px;
+text-decoration:none;
+}
+
+.back-btn:hover{
+color:#d4af37;
+}
+
+/* LOGO */
+
+.logo{
+font-family:'Playfair Display';
+font-size:28px;
+color:#d4af37;
+margin-bottom:15px;
+}
+
+/* AVATAR */
+
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#222;
+margin:15px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+overflow:hidden;
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* TEXT */
+
+.name{
+font-size:20px;
+margin-top:10px;
+}
+
+.email{
+font-size:13px;
+color:#aaa;
+margin-bottom:20px;
+}
+
+/* BUTTONS */
+
+.btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+cursor:pointer;
+font-weight:500;
+}
+
+.primary{
+background:#d4af37;
+color:black;
+}
+
+.secondary{
+background:#222;
+color:white;
+}
+
+/* PREMIUM BADGE */
+
+.badge{
+background:#d4af37;
+color:black;
+font-size:12px;
+padding:4px 10px;
+border-radius:20px;
+display:inline-block;
+margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="profile-card">
+
+<a href="index.html" class="back-btn">←</a>
+
+<div class="logo">Rika Noir</div>
+
+<div class="avatar" id="avatar">👤</div>
+
+<div class="name" id="name">Guest</div>
+<div class="email" id="email">Not logged in</div>
+
+<div class="badge">Premium Member</div>
+
+<button class="btn primary" onclick="goOrders()">📦 My Orders</button>
+<button class="btn secondary" onclick="logout()">🚪 Logout</button>
+
+</div>
+
+<script>
+
+// FIREBASE CONFIG
+const firebaseConfig = {
+apiKey: "AIzaSyAyKFb5ZONZV0pcUhUX2VgoM4zZ_OgxKqY",
+authDomain: "rika-noir.firebaseapp.com",
+projectId: "rika-noir",
+storageBucket: "rika-noir.appspot.com",
+messagingSenderId: "828486617893",
+appId: "1:828486617893:web:c4f39b09f4996b42c528cc"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// 🔥 MAIN FIX
+
+let checked = false;
+
+auth.onAuthStateChanged(user=>{
+
+checked = true;
+
+if(user){
+
+// ✅ show user
+document.getElementById("name").innerText =
+user.displayName || user.email?.split("@")[0] || "User";
+
+document.getElementById("email").innerText =
+user.email || user.phoneNumber || "";
+
+// photo
+if(user.photoURL){
+document.getElementById("avatar").innerHTML =
+`<img src="${user.photoURL}">`;
+}
+
+}else{
+
+// ✅ fallback localStorage
+let savedUser = JSON.parse(localStorage.getItem("user"));
+
+if(savedUser){
+document.getElementById("name").innerText = savedUser.name;
+document.getElementById("email").innerText = savedUser.email;
+
+if(savedUser.photo){
+document.getElementById("avatar").innerHTML =
+`<img src="${savedUser.photo}">`;
+}
+}else{
+
+// ⏳ small delay (IMPORTANT)
+setTimeout(()=>{
+if(!auth.currentUser){
+window.location.href="signin.html";
+}
+},1500);
+
+}
+
+}
+
+});
+
+// 🔥 LOGOUT
+
+function logout(){
+auth.signOut().then(()=>{
+localStorage.clear();
+window.location.href="signin.html";
+});
+}
+
+// 🔥 ORDERS
+
+function goOrders(){
+window.location.href="cart.html";
+}
+
+</script>
+</script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rika Noir — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#d4af37;
+  --gold2:#ffd700;
+  --bg:#0a0a0a;
+  --glass:rgba(255,255,255,0.05);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:var(--bg);
+  color:#eee;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+}
+.logo{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-shadow:0 0 10px var(--gold),0 0 25px var(--gold);
+}
+.nav-links a{
+  color:#bbb;margin-left:25px;text-decoration:none;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO VIDEO */
+.hero{
+  height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero video{
+  position:absolute;width:100%;height:100%;object-fit:cover;top:0;left:0;filter:brightness(40%);
+}
+.hero-content{
+  position:relative;z-index:2;max-width:700px;
+}
+.hero h1{
+  font-family:'Playfair Display', serif;
+  font-size:72px;
+  letter-spacing:5px;
+  background:linear-gradient(90deg,var(--gold),#fff,var(--gold));
+  -webkit-background-clip:text;color:transparent;
+  animation:shine 4s linear infinite;
+}
+@keyframes shine{0%{background-position:-200px}100%{background-position:200px}}
+.hero p{color:#ccc}
+
+/* GLASS CARDS */
+.section{
+  padding:120px 60px;
+  display:flex;gap:60px;align-items:center;
+}
+.section:nth-child(even){flex-direction:row-reverse}
+.card{
+  flex:1;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:40px;border-radius:25px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(212,175,55,0.15);
+  transform:translateY(40px);opacity:0;transition:1s;
+}
+.card.show{transform:translateY(0);opacity:1}
+.card h2{color:var(--gold);font-family:'Playfair Display'}
+.card p{color:#aaa;line-height:1.8}
+
+.image{
+  flex:1;height:320px;border-radius:25px;
+  background-size:cover;background-position:center;
+  box-shadow:0 0 40px rgba(212,175,55,0.2);
+}
+
+/* PARALLAX */
+.parallax{
+  height:60vh;background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+  background-attachment:fixed;background-size:cover;background-position:center;
+  display:flex;align-items:center;justify-content:center;
+}
+.parallax h2{
+  font-size:40px;color:white;text-shadow:0 0 20px black;
+}
+
+/* TIMELINE */
+.timeline{padding:120px 40px;text-align:center}
+.timeline h2{color:var(--gold);font-family:'Playfair Display'}
+.tline{
+  max-width:700px;margin:40px auto;text-align:left;
+}
+.tline div{
+  border-left:2px solid var(--gold);
+  padding:20px;margin:20px 0;color:#aaa;
+  transition:.4s;
+}
+.tline div:hover{color:white}
+
+/* FOOTER */
+.footer{
+  padding:40px;text-align:center;background:#000;color:#777;
+}
+
+/* PARTICLES */
+canvas{position:fixed;top:0;left:0;z-index:-1}
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+align-items:center;
+}
+
+.nav-links li{
+list-style:none;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.reserve-btn{
+background:var(--gold);
+border:none;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.profile-menu{
+position:relative;
+}
+
+.profile-header{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+}
+
+.dropdown-menu{
+display:none;
+position:absolute;
+top:45px;
+right:0;
+background:#111;
+padding:12px;
+border-radius:10px;
+min-width:150px;
+}
+
+.dropdown-menu a{
+display:block;
+color:white;
+text-decoration:none;
+margin:8px 0;
+}
+
+.dropdown-menu.show{
+display:block;
+}
+.navbar{
+height:80px;
+}
+
+.hero{
+padding-top:80px;
+}
+
+.logo img{
+height:120px;
+}
+.cart-icon{
+position:relative;
+font-size:22px;
+text-decoration:none;
+color:white;
+}
+
+#cartCount{
+position:absolute;
+top:-8px;
+right:-10px;
+background:#d4af37;
+color:black;
+font-size:12px;
+padding:3px 7px;
+border-radius:50%;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="navbar">
+
+<div class="logo">
+  <img src="logo.png" alt="Rika Noir Logo">
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reservation.html">Booking</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-right">
+
+<a href="cart.html" class="cart-icon">
+🛒
+<span id="cartCount">0</span>
+</a>
+<button class="reserve-btn" onclick="reserveTable()">🍽 Reserve</button>
+
+<div class="profile-menu">
+
+<div class="profile-header" onclick="toggleMenu()">
+<div class="user-avatar">👤</div>
+<span class="user-name">Guest</span>
+<span class="arrow">▼</span>
+</div>
+
+<div class="dropdown-menu" id="dropdownMenu">
+<a href="profile.html">👤 My Profile</a>
+<a href="cart.html">🧾 My Orders</a>
+<a href="booking.html">🍽 Reservations</a>
+<hr>
+<a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+</div>
+
+</div>
+
+</nav>
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="coffee.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1>RIKA NOIR</h1>
+    <p>A cinematic coffee experience wrapped in gold and shadow.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="card">
+    <h2>The Origin</h2>
+    <p>Born from midnight ideas and quiet ambition, Rika Noir was crafted to feel like a scene — not just a space.</p>
+  </div>
+  <div class="image" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085')"></div>
+</section>
+
+<section class="section">
+  <div class="card">
+    <h2>The Philosophy</h2>
+    <p>We design moments, not menus. Every sip slows time, every corner tells a story.</p>
+  </div>
+  <div class="image" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93')"></div>
+</section>
+
+<div class="parallax">
+  <h2>“Coffee. Silence. Luxury.”</h2>
+</div>
+
+<section class="timeline">
+  <h2>Journey</h2>
+  <div class="tline">
+    <div>2023 — Idea sparked in darkness</div>
+    <div>2024 — Designed with obsession</div>
+    <div>2025 — Became reality</div>
+  </div>
+</section>
+
+<div class="footer">© 2026 Rika Noir</div>
+
+<script>
+// PARTICLES
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;canvas.height=innerHeight;
+let p=[];
+for(let i=0;i<100;i++){p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,d:Math.random()*1})}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(255,215,0,0.5)';ctx.beginPath();p.forEach(e=>{ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.r,0,Math.PI*2)});ctx.fill();update()}
+function update(){p.forEach(e=>{e.y+=e.d;if(e.y>canvas.height){e.y=0;e.x=Math.random()*canvas.width}})}
+setInterval(draw,30);
+
+// SCROLL ANIMATION
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(c=>{
+    let top=c.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){c.classList.add('show')}
+  })
+});
+function reserveTable(){
+alert("Table Reserved Successfully 🍽");
+}
+function toggleMenu(){
+document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+// close when clicking outside
+window.onclick = function(e){
+if(!e.target.closest(".profile-menu")){
+document.getElementById("dropdownMenu").classList.remove("show");
+}
+}
+document.querySelectorAll(".dropdown-menu a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("dropdownMenu").classList.remove("show");
+});
+});
+</script>
+<script>
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let count = cart.length;
+
+let el = document.getElementById("cartCount");
+if(el){
+el.innerText = count;
+}
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>

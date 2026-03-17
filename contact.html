@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rika Noir | Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#d4af37;
+  --bg:#0a0a0a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:var(--bg);
+  color:#eee;
+  overflow-x:hidden;
+}
+
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+}
+.logo{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-shadow:0 0 10px var(--gold),0 0 25px var(--gold);
+}
+.nav-links a{
+  color:#bbb;margin-left:25px;text-decoration:none;
+  transition:.3s;
+}
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+align-items:center;
+}
+
+.reserve-btn{
+  background: #d4af37;
+  color: black;
+  padding: 8px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+
+.profile-menu{
+position:relative;
+}
+
+.profile-header{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.dropdown-menu{
+display:none;
+position:absolute;
+top:45px;
+right:0;
+background:#111;
+padding:12px;
+border-radius:10px;
+min-width:150px;
+}
+
+.dropdown-menu a{
+display:block;
+color:white;
+text-decoration:none;
+margin:8px 0;
+}
+
+.dropdown-menu.show{
+display:block;
+}
+.navbar{
+height:80px;
+}
+
+.hero{
+padding-top:80px;
+}
+
+.logo img{
+height:120px;
+}
+.nav-right{
+display:flex;
+align-items:center;
+gap:20px;
+flex-shrink:0; /* 🔥 prevents hiding */
+}
+/* CONTACT SECTION */
+
+.contact-section{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:120px;
+position:relative;
+overflow:hidden;
+}
+
+/* VIDEO BACKGROUND */
+
+.video-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+filter:brightness(0.25);
+}
+
+/* CONTACT INFO */
+
+.contact-info{
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+
+.info-box{
+display:flex;
+align-items:center;
+gap:20px;
+font-size:18px;
+}
+
+.info-box span{
+background:#d4af37;
+padding:14px;
+border-radius:10px;
+color:black;
+font-size:20px;
+}
+
+.info-box a{
+color:white;
+text-decoration:none;
+}
+
+/* FORM */
+
+.contact-form{
+background:rgba(0,0,0,0.55);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+gap:15px;
+width:350px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.contact-form input,
+.contact-form textarea{
+background:transparent;
+border:1px solid #333;
+padding:12px;
+border-radius:8px;
+color:white;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+border-color:#d4af37;
+outline:none;
+}
+
+textarea{
+height:120px;
+}
+
+.send-btn{
+background:#d4af37;
+border:none;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+.send-btn:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+background:#000;
+padding:40px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.footer-logo{
+width:120px;
+margin-bottom:20px;
+filter:brightness(1.8);
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-bottom:20px;
+color:#aaa;
+}
+
+.copy{
+color:#666;
+}
+.map-section{
+background:#0b0b0b;
+padding:80px 0;
+text-align:center;
+}
+
+.map-section h2{
+color:#d4af37;
+margin-bottom:30px;
+font-size:28px;
+}
+
+.map-container{
+width:80%;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.1);
+}
+.reveal{
+opacity:0;
+transform:translateY(80px);
+transition:all 1s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+.cart-icon{
+position:relative;
+font-size:22px;
+text-decoration:none;
+color:white;
+}
+
+#cartCount{
+position:absolute;
+top:-8px;
+right:-10px;
+background:#d4af37;
+color:black;
+font-size:12px;
+padding:3px 7px;
+border-radius:50%;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+
+<body>
+<div class="cursor-glow"></div>
+
+<!-- NAVBAR -->
+
+
+<nav class="navbar">
+
+<div class="logo">
+  <img src="logo.png" alt="Rika Noir Logo">
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reservation.html">Booking</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="nav-right">
+
+<a href="cart.html" class="cart-icon">
+🛒
+<span id="cartCount">0</span>
+</a>
+
+<button class="reserve-btn" onclick="reserveTable()">🍽 Reserve</button>
+
+<div class="profile-menu">
+
+<div class="profile-header" onclick="toggleMenu()">
+<div class="user-avatar">👤</div>
+<span class="user-name">Guest</span>
+<span class="arrow">▼</span>
+</div>
+
+<div class="dropdown-menu" id="dropdownMenu">
+<a href="profile.html">👤 My Profile</a>
+<a href="cart.html">🧾 My Orders</a>
+<a href="reservation2.html">🍽 Reservations</a>
+<hr>
+<a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- CONTACT -->
+
+<section class="contact-section">
+
+<video autoplay muted loop class="video-bg">
+<source src="bg.mp4" type="video/mp4">
+</video>
+
+
+<div class="contact-info">
+
+<div class="info-box">
+<span>📞</span>
+<a href="https://wa.me/919876543210" target="_blank" class="contact-call">
+WhatsApp Us
+</a>
+</div>
+
+<div class="info-box">
+<span>📍</span>
+<p>Hyderabad, India</p>
+</div>
+
+<div class="info-box">
+<span>✉</span>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=harikasravanip@gmail.com"
+target="_blank" class="contact-mail">
+Email Us
+</a>
+</div>
+
+</div>
+
+
+
+<form class="contact-form" onsubmit="sendMessage(event)">
+
+<input type="text" placeholder="Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<input type="text" placeholder="Contact Number">
+
+<textarea placeholder="Message"></textarea>
+
+<button class="send-btn">Send Message</button>
+
+</form>
+
+</section>
+<section class="map-section">
+
+<h2>Find Us</h2>
+
+<div class="map-container">
+
+<iframe 
+src="https://www.google.com/maps?q=Hyderabad&output=embed"
+width="100%" 
+height="400" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<img src="logo.png" class="footer-logo">
+
+<div class="footer-links">
+<p>Privacy Policy</p>
+<p>Terms</p>
+<p>About</p>
+<p>Contact</p>
+</div>
+
+<p class="copy">© 2026 Rika Noir</p>
+
+</footer>
+
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAyKFb5ZONZV0pcUhUX2VgoM4zZ_OgxKqY",
+  authDomain: "rika-noir.firebaseapp.com",
+  projectId: "rika-noir",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* DROPDOWN */
+function toggleMenu(){
+let menu = document.getElementById("dropdownMenu");
+menu.classList.toggle("show");
+}
+
+/* RESERVE BUTTON */
+function reserveTable(){
+window.location.href = "reservation2.html";
+}
+
+/* LOGOUT */
+function logout(){
+localStorage.removeItem("user");
+location.href="signin.html";
+}
+
+/* CONTACT FORM */
+function sendMessage(e){
+e.preventDefault();
+alert("Message Sent Successfully ☕");
+}
+
+/* BOOK TABLE (REAL FIREBASE) */
+function bookTable(){
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(!user){
+alert("Please login first 😤");
+location.href="signin.html";
+return;
+}
+
+db.collection("bookings").add({
+user: user.email,
+date: new Date().toLocaleString()
+});
+
+alert("Table booked 🍽️");
+}
+
+/* CURSOR EFFECT */
+const glow=document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",(e)=>{
+if(glow){
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+}
+});
+
+/* SCROLL REVEAL */
+function reveal(){
+let elements=document.querySelectorAll(".reveal");
+
+elements.forEach(el=>{
+let windowHeight=window.innerHeight;
+let elementTop=el.getBoundingClientRect().top;
+
+if(elementTop < windowHeight - 100){
+el.classList.add("active");
+}
+});
+}
+
+window.addEventListener("scroll",reveal);
+
+
+</script>
+<script>
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let count = cart.length;
+
+let el = document.getElementById("cartCount");
+if(el){
+el.innerText = count;
+}
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>

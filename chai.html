@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Masala Chai</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* PAGE */
+
+body{
+margin:0;
+font-family:Poppins;
+color:white;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+background:url("bgg.png") center/cover no-repeat;
+}
+
+/* DARK OVERLAY */
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+/* VIDEO */
+
+.item-video{
+width:420px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.item-video video{
+width:100%;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+object-fit:cover;
+}
+
+/* ITEM CONTAINER */
+
+.item-container{
+display:flex;
+align-items:center;
+gap:80px;
+max-width:1000px;
+}
+
+/* CONTENT */
+
+.item-content h1{
+font-size:50px;
+margin-bottom:15px;
+color:#d4a373;
+}
+
+.item-content p{
+font-size:18px;
+margin-bottom:20px;
+color:#ccc;
+line-height:1.6;
+}
+
+.item-content h2{
+font-size:40px;
+margin-bottom:25px;
+}
+
+/* BUTTONS */
+
+.buttons button{
+padding:12px 28px;
+border:none;
+margin-right:10px;
+font-size:16px;
+cursor:pointer;
+border-radius:6px;
+}
+
+.buy{
+background:#d4a373;
+color:white;
+}
+
+.cancel{
+background:transparent;
+border:2px solid #d4a373;
+color:#d4a373;
+}
+
+/* BACK BUTTON */
+
+.back{
+position:absolute;
+top:30px;
+left:30px;
+text-decoration:none;
+color:white;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="../menu.html" class="back">← Back</a>
+
+<div class="item-container">
+
+<div class="item-video">
+
+<video autoplay muted loop>
+<source src="chai.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="item-content">
+
+<h1>Masala Chai</h1>
+
+<p>
+Traditional Indian tea brewed with aromatic spices,
+ginger, and creamy milk. A warm and comforting drink
+perfect for any time of the day.
+</p>
+
+<h2>$12.99</h2>
+
+<div class="buttons">
+
+<button class="buy"
+data-name="Masala Chai"
+data-price="12.99">
+Buy Now
+</button>
+
+<button class="cancel" onclick="window.location='../menu.html'">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelector(".buy").addEventListener("click",function(){
+
+let name=this.dataset.name;
+let price=this.dataset.price;
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push({name,price});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(name+" added to cart!");
+
+});
+
+</script>
+
+</body>
+</html>

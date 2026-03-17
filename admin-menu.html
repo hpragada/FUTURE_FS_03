@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Rika Noir | Menu Manager</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Poppins;
+padding:40px;
+}
+
+h1{
+color:#d4af37;
+}
+
+.container{
+display:flex;
+gap:40px;
+}
+
+.form{
+background:#0f0f0f;
+padding:20px;
+border-radius:10px;
+width:300px;
+}
+
+.form input, .form select{
+width:100%;
+padding:10px;
+margin:8px 0;
+background:#111;
+border:1px solid #333;
+color:white;
+border-radius:6px;
+}
+
+.form button{
+width:100%;
+padding:10px;
+background:#d4af37;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.menu-list{
+flex:1;
+}
+
+.card{
+background:#0f0f0f;
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.delete{
+background:#e53935;
+border:none;
+padding:6px 10px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🍝 Menu Manager</h1>
+
+<div class="container">
+
+<div class="form">
+
+<input id="name" placeholder="Dish Name">
+
+<input id="price" placeholder="Price">
+
+<select id="category">
+<option>Italian</option>
+<option>Indian</option>
+<option>Dessert</option>
+<option>Drinks</option>
+</select>
+
+<input id="image" placeholder="Image URL">
+
+<button onclick="addMenu()">Add Dish</button>
+
+</div>
+
+<div class="menu-list" id="menuList"></div>
+
+</div>
+
+<script type="module">
+
+import { db, collection, addDoc, getDocs, deleteDoc, doc }
+from "./firebase.js"
+
+const menuList=document.getElementById("menuList")
+
+async function loadMenu(){
+
+menuList.innerHTML=""
+
+const snapshot=await getDocs(collection(db,"menu"))
+
+snapshot.forEach((item)=>{
+
+let data=item.data()
+
+let card=`
+
+<div class="card">
+
+<div>
+
+<b>${data.name}</b><br>
+
+₹${data.price} • ${data.category}
+
+</div>
+
+<button class="delete" onclick="removeMenu('${item.id}')">
+Delete
+</button>
+
+</div>
+
+`
+
+menuList.innerHTML+=card
+
+})
+
+}
+
+loadMenu()
+
+window.addMenu = async function(){
+
+let name=document.getElementById("name").value
+let price=document.getElementById("price").value
+let category=document.getElementById("category").value
+let image=document.getElementById("image").value
+
+if(!name || !price){
+alert("Enter dish name and price")
+return
+}
+
+await addDoc(collection(db,"menu"),{
+
+name:name,
+price:price,
+category:category,
+image:image
+
+})
+
+loadMenu()
+
+}
+
+window.removeMenu = async function(id){
+
+await deleteDoc(doc(db,"menu",id))
+
+loadMenu()
+
+}
+
+</script>
+
+</body>
+</html>

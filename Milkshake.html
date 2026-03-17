@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Milkshake</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+color:white;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+background:url("bgg.png") center/cover no-repeat;
+}
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+.back{
+position:absolute;
+top:30px;
+left:30px;
+color:white;
+text-decoration:none;
+}
+
+.cart{
+position:absolute;
+top:30px;
+right:40px;
+font-size:22px;
+cursor:pointer;
+}
+
+.cart-count{
+background:#d4a373;
+color:black;
+padding:3px 8px;
+border-radius:20px;
+font-size:14px;
+}
+
+.container{
+display:flex;
+gap:80px;
+align-items:center;
+background:rgba(0,0,0,0.45);
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,0.8);
+max-width:1000px;
+transition:transform .2s ease;
+position:relative;
+overflow:hidden;
+}
+
+/* glass reflection */
+
+.container::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,.25),
+transparent
+);
+transition:.6s;
+}
+
+.container:hover::before{
+left:100%;
+}
+
+.item-image video{
+width:350px;
+height:350px;
+object-fit:cover;
+border-radius:18px;
+transition:.4s;
+}
+
+.item-content h1{
+font-size:48px;
+color:#d4a373;
+}
+
+.description{
+color:#ccc;
+margin-bottom:20px;
+}
+
+.price{
+font-size:32px;
+margin:15px 0;
+}
+
+.flavors{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.flavor{
+padding:10px 18px;
+border:1px solid #d4a373;
+border-radius:20px;
+cursor:pointer;
+}
+
+.flavor.active{
+background:#d4a373;
+color:black;
+}
+
+.buy{
+padding:14px 28px;
+background:#d4a373;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="menu.html" class="back">← Back</a>
+
+<div class="cart" onclick="location='cart.html'">
+🛒 <span class="cart-count">0</span>
+</div>
+
+<div class="container">
+<div class="container" id="card">
+
+<div class="item-image">
+
+<video id="drinkVideo" autoplay muted loop>
+<source src="choco.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="item-content">
+
+<h1 id="drinkTitle">Chocolate Milkshake</h1>
+
+<p class="description" id="drinkDesc">
+Creamy chocolate milkshake topped with whipped cream.
+</p>
+
+<div class="price" id="drinkPrice">$18.99</div>
+
+<div class="flavors">
+
+<div class="flavor active"
+data-video="chocolate.mp4"
+data-title="Chocolate Milkshake"
+data-price="18.99"
+data-desc="Creamy chocolate milkshake topped with whipped cream.">
+Chocolate
+</div>
+
+<div class="flavor"
+data-video="strawberry.mp4"
+data-title="Strawberry Milkshake"
+data-price="17.99"
+data-desc="Fresh strawberry blended milkshake.">
+Strawberry
+</div>
+
+<div class="flavor"
+data-video="oreo.mp4"
+data-title="Oreo Milkshake"
+data-price="19.99"
+data-desc="Oreo cookies blended with milk and ice cream.">
+Oreo
+</div>
+
+</div>
+
+<button class="buy">Add to Cart</button>
+
+</div>
+</div>
+
+<script>
+
+const flavors=document.querySelectorAll(".flavor")
+const video=document.getElementById("drinkVideo")
+const title=document.getElementById("drinkTitle")
+const desc=document.getElementById("drinkDesc")
+const price=document.getElementById("drinkPrice")
+
+flavors.forEach(btn=>{
+
+btn.onclick=()=>{
+
+flavors.forEach(b=>b.classList.remove("active"))
+btn.classList.add("active")
+
+video.style.opacity=0
+
+setTimeout(()=>{
+
+video.querySelector("source").src=btn.dataset.video
+video.load()
+
+title.innerText=btn.dataset.title
+desc.innerText=btn.dataset.desc
+price.innerText="$"+btn.dataset.price
+
+video.style.opacity=1
+
+},250)
+
+}
+
+})
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[]
+
+function update(){
+document.querySelector(".cart-count").innerText=cart.length
+}
+
+update()
+
+document.querySelector(".buy").onclick=function(){
+
+let active=document.querySelector(".flavor.active")
+
+cart.push({
+item:active.dataset.title,
+price:active.dataset.price
+})
+
+localStorage.setItem("cart",JSON.stringify(cart))
+
+update()
+
+}
+const card=document.getElementById("card")
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(window.innerWidth/2-e.pageX)/25
+let y=(window.innerHeight/2-e.pageY)/25
+
+card.style.transform=`rotateY(${x}deg) rotateX(${y}deg) scale(1.02)`
+
+})
+
+document.addEventListener("mouseleave",()=>{
+
+card.style.transform="rotateY(0deg) rotateX(0deg)"
+
+})
+</script>
+
+</body>
+</html>

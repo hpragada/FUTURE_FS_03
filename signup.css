@@ -1,0 +1,104 @@
+body{
+margin:0;
+font-family:Poppins;
+background:black;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+display:flex;
+width:820px;
+background:rgba(15,15,15,.9);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 40px 120px rgba(0,0,0,.9);
+}
+
+.left{
+width:50%;
+background:url("coffee.jpg") center/cover;
+}
+
+.right{
+width:50%;
+padding:45px;
+}
+
+.logo{
+font-family:'Playfair Display';
+font-size:36px;
+color:#d4af37;
+margin-bottom:25px;
+}
+
+.input-box{
+display:flex;
+align-items:center;
+background:#111;
+border-radius:8px;
+margin:10px 0;
+padding:0 10px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.input-box span{
+margin-right:6px;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+background:none;
+border:none;
+color:white;
+font-size:14px;
+}
+
+.input-box input:focus{
+outline:none;
+}
+
+.eye{
+cursor:pointer;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:8px;
+background:linear-gradient(135deg,#d4af37,#c9a227);
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(212,175,55,.3);
+}
+
+.google{
+background:white;
+color:black;
+}
+
+.error{
+color:#ff6b6b;
+font-size:13px;
+margin-top:10px;
+}
+
+.link{
+margin-top:15px;
+font-size:14px;
+}
+
+.link a{
+color:#d4af37;
+text-decoration:none;
+}

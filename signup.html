@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rika Noir | Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<!-- 🔥 FIREBASE (IMPORTANT) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:black;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+display:flex;
+width:820px;
+background:rgba(15,15,15,.9);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 40px 120px rgba(0,0,0,.9);
+}
+
+.left{
+width:50%;
+background:url("coffee.jpg") center/cover;
+}
+
+.right{
+width:50%;
+padding:45px;
+}
+
+.logo{
+font-family:'Playfair Display';
+font-size:36px;
+color:#d4af37;
+margin-bottom:25px;
+}
+
+.input-box{
+position:relative;
+margin-bottom:15px;
+}
+
+.input-box input{
+width:100%;
+padding:14px 45px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,.08);
+background:#111;
+color:white;
+font-size:14px;
+}
+
+.icon{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.eye{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:8px;
+background:#d4af37;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+.google{
+background:white;
+color:black;
+}
+
+.error{
+color:#ff6b6b;
+font-size:13px;
+margin-top:10px;
+}
+.back-btn{
+position:absolute;
+top:20px;
+left:20px;
+
+background:none;
+border:none;
+
+color:#ddd;
+font-size:20px;
+font-family:'Playfair Display', serif;
+
+cursor:pointer;
+transition:0.3s;
+
+text-decoration:none; /* 👈 THIS removes underline */
+}
+
+.back-btn:hover{
+color:#d4af37;
+transform:translateX(-3px);
+}
+.container{
+position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<a href="signin.html" class="back-btn">← Back</a>
+<div class="left">
+<img src="logo.png" class="big-logo">
+</div>
+
+<div class="right">
+
+<div class="logo">Rika Noir</div>
+
+<div class="input-box">
+<span class="icon">📧</span>
+<input id="email" placeholder="Email address">
+</div>
+
+<div class="input-box">
+<span class="icon">🔒</span>
+<input id="password" type="password" placeholder="Password">
+<span class="eye" onclick="togglePass()">👁</span>
+</div>
+
+<div class="input-box">
+<span class="icon">🔒</span>
+<input id="confirm" type="password" placeholder="Confirm Password">
+<span class="eye" onclick="toggleConfirm()">👁</span>
+</div>
+
+<button onclick="signup()">Create Account</button>
+
+<button class="google" onclick="googleSignup()">Continue with Google</button>
+
+<p class="error" id="error"></p>
+
+</div>
+</div>
+
+<script>
+
+// 🔥 FIREBASE CONFIG
+const firebaseConfig = {
+apiKey: "AIzaSyAyKFb5ZONZV0pcUhUX2VgoM4zZ_OgxKqY",
+authDomain: "rika-noir.firebaseapp.com",
+projectId: "rika-noir",
+storageBucket: "rika-noir.appspot.com",
+messagingSenderId: "828486617893",
+appId: "1:828486617893:web:c4f39b09f4996b42c528cc"
+};
+
+// INIT
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// 👁 PASSWORD
+function togglePass(){
+let p=document.getElementById("password")
+p.type = p.type==="password" ? "text" : "password"
+}
+
+function toggleConfirm(){
+let p=document.getElementById("confirm")
+p.type = p.type==="password" ? "text" : "password"
+}
+
+// 🔥 EMAIL SIGNUP
+function signup(){
+
+let email=document.getElementById("email").value.trim()
+let password=document.getElementById("password").value.trim()
+let confirm=document.getElementById("confirm").value.trim()
+let error=document.getElementById("error")
+
+error.innerText=""
+
+// VALIDATION
+if(!email || !password || !confirm){
+error.innerText="Please fill all fields"
+return
+}
+
+if(password.length<6){
+error.innerText="Password must be 6+ characters"
+return
+}
+
+if(password!==confirm){
+error.innerText="Passwords do not match"
+return
+}
+
+// FIREBASE EMAIL
+auth.createUserWithEmailAndPassword(email,password)
+.then((userCredential)=>{
+
+let user=userCredential.user
+
+localStorage.setItem("user", JSON.stringify({
+name: user.displayName || user.email.split("@")[0],
+email: user.email,
+photo: user.photoURL
+}))
+
+alert("Signup Successful 🔥")
+window.location.href="profile.html"
+
+})
+
+.catch((err)=>{
+console.log(err)
+error.innerText=err.message
+})
+
+}
+
+// 🔥 GOOGLE LOGIN (FIXED)
+function googleSignup(){
+
+const provider = new firebase.auth.GoogleAuthProvider()
+
+auth.signInWithPopup(provider)
+.then((result)=>{
+
+let user = result.user
+
+localStorage.setItem("user", JSON.stringify({
+name: user.displayName || "User",
+email: user.email,
+photo: user.photoURL
+}))
+
+alert("Google Login Successful 🔥")
+
+window.location.href="index.html"
+
+})
+.catch((err)=>{
+console.log(err)
+document.getElementById("error").innerText = err.message
+})
+
+}
+function goBack(){
+window.location.href = "index.html"; // or login.html if needed
+}
+
+</script>
+
+</body>
+</html>

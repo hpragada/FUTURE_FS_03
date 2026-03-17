@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Rika Noir Admin</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Poppins;
+padding:40px;
+}
+
+h1{
+color:#d4af37;
+margin-bottom:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#0f0f0f;
+}
+
+th,td{
+padding:14px;
+border-bottom:1px solid #333;
+text-align:left;
+}
+
+th{
+color:#d4af37;
+}
+
+button{
+padding:6px 12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-right:5px;
+}
+
+.approve{
+background:#4caf50;
+color:white;
+}
+
+.cancel{
+background:#e53935;
+color:white;
+}
+
+.status-approved{
+color:#4caf50;
+font-weight:bold;
+}
+
+.status-cancelled{
+color:#e53935;
+font-weight:bold;
+}
+
+.status-pending{
+color:orange;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🍽 Rika Noir Admin Dashboard</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Date</th>
+<th>Time</th>
+<th>Guests</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+
+async function loadAllOrders(){
+
+let data = await fb.getDocs(fb.collection(db,"orders"));
+
+let html="";
+
+data.forEach(doc=>{
+let o = doc.data();
+html += `<div>${o.user} - ${o.item} - ${o.date}</div>`;
+});
+
+document.getElementById("adminOrders").innerHTML = html;
+}
+
+loadAllOrders();
+
+</script>
+
+</body>
+</html>

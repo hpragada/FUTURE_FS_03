@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Rika Noir | Sign In</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:black;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+position:relative;
+display:flex;
+width:820px;
+background:rgba(15,15,15,.9);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 40px 120px rgba(0,0,0,.9);
+}
+
+.left{
+width:50%;
+background:url("coffee.jpg") center/cover;
+}
+
+.right{
+width:50%;
+padding:45px;
+}
+
+.logo{
+font-family:'Playfair Display';
+font-size:36px;
+color:#d4af37;
+margin-bottom:25px;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+position:absolute;
+top:20px;
+left:-300px;
+background:none;
+border:none;
+color:#ddd;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.back-btn:hover{
+color:#d4af37;
+transform:translateX(-3px);
+}
+
+/* INPUT */
+
+.input-box{
+position:relative;
+margin-bottom:15px;
+}
+
+.input-box input{
+width:100%;
+padding:14px 45px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,.08);
+background:#111;
+color:white;
+font-size:14px;
+}
+
+.icon{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.eye{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:8px;
+background:#d4af37;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+.google{
+background:white;
+color:black;
+}
+
+.phone-btn{
+background:#222;
+color:white;
+}
+
+.error{
+color:#ff6b6b;
+font-size:13px;
+margin-top:10px;
+}
+
+.link{
+margin-top:15px;
+font-size:14px;
+}
+
+.link a{
+color:#d4af37;
+text-decoration:none;
+}
+.logo{
+font-family:'Playfair Display';
+font-size:36px;
+color:#d4af37;
+margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<div class="left">
+<img src="logo.png" class="big-logo">
+</div>
+
+
+<div class="right">
+
+<div class="logo">Rika Noir</div>
+
+<div class="input-box">
+<span class="icon">📧</span>
+<input id="email" placeholder="Gmail address">
+</div>
+
+<div class="input-box">
+<span class="icon">🔒</span>
+<input id="password" type="password" placeholder="Password">
+<span class="eye" onclick="togglePass()">👁</span>
+</div>
+
+<button id="mainBtn" onclick="login()">Sign In</button>
+
+<button id="verifyBtn" onclick="verifyOTP()" style="display:none;">
+✔ Verify OTP
+</button>
+
+<button class="google" onclick="googleLogin()">
+🔎 Sign in with Google
+</button>
+
+<button class="phone-btn" onclick="switchToPhone()">
+📱 Login with Phone Number
+</button>
+
+<div id="recaptcha-container"></div>
+
+<p class="error" id="error"></p>
+
+<p class="link">
+Don't have account? <a href="signup.html">Sign Up</a>
+</p>
+
+</div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithPopup,
+RecaptchaVerifier,
+signInWithPhoneNumber,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"
+
+
+const firebaseConfig = {
+apiKey:"YOUR_API_KEY",
+authDomain:"rika-noir.firebaseapp.com",
+projectId:"rika-noir",
+storageBucket:"rika-noir.appspot.com",
+messagingSenderId:"828486617893",
+appId:"1:828486617893:web:c4f39b09f4996b42c528cc"
+}
+
+const app = initializeApp(firebaseConfig)
+const auth = getAuth(app)
+
+let confirmationResult
+let phoneMode = false
+
+/* PASSWORD SHOW */
+
+window.togglePass = function(){
+let pass = document.getElementById("password")
+pass.type = pass.type === "password" ? "text" : "password"
+}
+
+/* SWITCH PHONE */
+
+window.switchToPhone = function(){
+
+phoneMode = true
+
+document.getElementById("email").placeholder="+91 9876543210"
+document.querySelector(".icon").innerText="📱"
+
+document.getElementById("password").placeholder="Enter OTP"
+document.getElementById("password").type="text"
+
+document.getElementById("mainBtn").innerText="Send OTP"
+document.getElementById("verifyBtn").style.display="block"
+
+}
+
+/* LOGIN */
+
+window.login = function(){
+
+if(phoneMode){
+sendOTP()
+return
+}
+
+let email = document.getElementById("email").value
+let password = document.getElementById("password").value
+let error = document.getElementById("error")
+
+error.innerText=""
+
+if(!email){
+error.innerText="Enter email"
+return
+}
+
+if(!password){
+error.innerText="Enter password"
+return
+}
+
+signInWithEmailAndPassword(auth,email,password)
+.then((res)=>{
+
+let user = res.user
+
+localStorage.setItem("user", JSON.stringify({
+name: user.displayName || user.email.split("@")[0],
+email: user.email,
+photo: user.photoURL
+}))
+window.location.href="index.html"
+
+})
+.catch(()=>{
+error.innerText="Invalid email or password"
+})
+
+}
+
+/* GOOGLE */
+
+window.googleLogin = function(){
+
+const provider = new GoogleAuthProvider()
+
+signInWithPopup(auth,provider)
+.then((res)=>{
+
+let user = res.user
+
+localStorage.setItem("user", JSON.stringify({
+name:user.displayName || user.email.split("@")[0],
+email:user.email,
+photo:user.photoURL
+}))
+
+window.location.href="index.html"
+
+})
+.catch(()=>{
+document.getElementById("error").innerText="Google login failed"
+})
+
+}
+
+/* OTP */
+
+window.sendOTP = function(){
+
+let phone = document.getElementById("email").value
+let error = document.getElementById("error")
+
+if(!phone){
+error.innerText="Enter phone number"
+return
+}
+
+window.recaptchaVerifier = new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'})
+
+signInWithPhoneNumber(auth,phone,window.recaptchaVerifier)
+.then((res)=>{
+confirmationResult = res
+error.innerText="OTP Sent ✔"
+})
+.catch(()=>{
+error.innerText="Failed to send OTP"
+})
+
+}
+
+/* VERIFY */
+
+window.verifyOTP = function(){
+
+let otp = document.getElementById("password").value
+let error = document.getElementById("error")
+
+if(!otp){
+error.innerText="Enter OTP"
+return
+}
+
+confirmationResult.confirm(otp)
+.then((res)=>{
+
+let user = res.user
+
+localStorage.setItem("user", JSON.stringify({
+name:"User",
+email:user.phoneNumber
+}))
+
+window.location.href="index.html"
+
+})
+.catch(()=>{
+error.innerText="Invalid OTP"
+})
+
+}
+
+/* AUTO LOGIN */
+
+onAuthStateChanged(auth,(user)=>{
+if(user){
+window.location.href="index.html"
+}
+})
+
+/* BACK */
+
+window.goBack = function(){
+window.location.href="index.html"
+}
+
+</script>
+
+</body>
+</html>

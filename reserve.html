@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Reserve Table | Rika Noir</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Poppins;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:#0f0f0f;
+padding:40px;
+border-radius:12px;
+width:350px;
+}
+
+h2{
+color:#d4af37;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+background:#111;
+border:1px solid #333;
+color:white;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#d4af37;
+border:none;
+border-radius:6px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.success{
+color:#4caf50;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Reserve a Table 🍽</h2>
+
+<input id="name" placeholder="Your Name">
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="date" type="date">
+
+<input id="time" type="time">
+
+<select id="guests">
+<option>1 Guest</option>
+<option>2 Guests</option>
+<option>3 Guests</option>
+<option>4 Guests</option>
+<option>5 Guests</option>
+<option>6 Guests</option>
+</select>
+
+<button onclick="bookTable()">Reserve Table</button>
+
+<p id="msg" class="success"></p>
+
+</div>
+
+<script type="module">
+
+import { auth, db, collection, addDoc } from "./firebase.js";
+
+window.bookTable = async function(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let date=document.getElementById("date").value
+let time=document.getElementById("time").value
+let guests=document.getElementById("guests").value
+let msg=document.getElementById("msg")
+
+if(!name || !phone || !date || !time){
+msg.innerText="Please fill all fields"
+return
+}
+
+try{
+
+await addDoc(collection(db,"reservations"),{
+
+name:name,
+phone:phone,
+date:date,
+time:time,
+guests:guests,
+user:auth.currentUser ? auth.currentUser.email : "guest",
+status:"pending",
+created:new Date()
+
+})
+
+msg.innerText="✅ Reservation submitted!"
+
+}catch(e){
+
+msg.innerText="❌ Error booking table"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

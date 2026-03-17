@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reserve Table | Rika Noir</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#0b0b0b;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* GLASS CONTAINER */
+
+.container{
+display:flex;
+width:800px;
+
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,0.15);
+
+box-shadow:
+0 10px 40px rgba(0,0,0,0.6),
+0 0 60px rgba(212,175,55,0.08);
+
+overflow:hidden;
+}
+
+/* LEFT SIDE */
+
+.left{
+flex:1;
+padding:40px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+background:rgba(0,0,0,0.35);
+}
+
+.left img{
+width:150px;
+margin-bottom:15px;
+filter:drop-shadow(0 0 10px rgba(212,175,55,0.4));
+}
+
+.left h2{
+color:#d4af37;
+margin-top:10px;
+margin-bottom:10px;
+font-size:28px;
+letter-spacing:1px;
+}
+
+.left p{
+color:#ccc;
+line-height:1.7;
+font-size:14px;
+max-width:260px;
+}
+
+.tagline{
+margin-top:15px;
+color:#d4af37;
+font-size:13px;
+letter-spacing:1px;
+opacity:.85;
+}
+
+/* RIGHT SIDE FORM */
+
+.right{
+flex:1;
+padding:40px;
+}
+
+/* INPUT GROUP */
+
+.input-group{
+display:flex;
+align-items:center;
+background:rgba(255,255,255,0.05);
+border:1px solid #333;
+border-radius:8px;
+padding:10px;
+margin:10px 0;
+transition:.3s;
+}
+
+.input-group:focus-within{
+border-color:#d4af37;
+box-shadow:0 0 10px rgba(212,175,55,0.3);
+}
+
+.icon{
+margin-right:8px;
+color:#d4af37;
+}
+
+input,select{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:14px;
+}
+
+option{
+background:#111;
+color:white;
+}
+
+/* TABLES */
+
+.table-title{
+margin-top:10px;
+color:#d4af37;
+}
+
+.tables{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:10px;
+}
+
+.table{
+padding:10px;
+text-align:center;
+background:#222;
+border-radius:6px;
+cursor:pointer;
+transition:.3s;
+}
+
+.table:hover{
+background:#333;
+}
+
+.table.selected{
+background:#d4af37;
+color:black;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+background:#d4af37;
+border:none;
+border-radius:6px;
+margin-top:15px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 18px rgba(212,175,55,0.6);
+}
+
+/* MESSAGE */
+
+.message{
+margin-top:10px;
+font-size:14px;
+}
+
+/* SUCCESS POPUP */
+
+.success{
+position:fixed;
+top:30px;
+right:30px;
+background:#111;
+border:1px solid #d4af37;
+padding:12px 20px;
+border-radius:6px;
+display:none;
+color:#d4af37;
+}
+
+@media(max-width:900px){
+
+.container{
+flex-direction:column;
+width:90%;
+}
+
+}
+.container{
+position:relative;
+overflow:hidden;
+}.container::before{
+
+content:"";
+
+position:absolute;
+top:0;
+left:-150%;
+
+width:60%;
+height:100%;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.25),
+transparent
+);
+
+transform:skewX(-25deg);
+
+animation:glassShine 2.5s ease;
+
+}
+@keyframes glassShine{
+
+0%{
+left:-150%;
+}
+
+100%{
+left:150%;
+}
+
+}
+.back{
+position:absolute;
+top:20px;
+left:20px;
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SECTION -->
+
+<div class="left">
+<a href="menu.html" class="back-btn">← Back</a>
+<img src="logo.png">
+
+<h2>Reserve Your Table</h2>
+
+<p>
+Step into the world of <b>Rika Noir</b> —
+where rich aromas, artisan brews and
+luxury ambience create the perfect café experience.
+</p>
+
+<div class="tagline">
+☕ Crafted Coffee • Elegant Moments • Timeless Taste
+</div>
+
+</div>
+
+<!-- RIGHT FORM -->
+
+<div class="right">
+
+<div class="input-group">
+<span class="icon">👤</span>
+<input id="name" placeholder="Your Name">
+</div>
+
+<div class="input-group">
+<span class="icon">📞</span>
+<input id="phone" placeholder="Phone Number">
+</div>
+
+<div class="input-group">
+<span class="icon">📅</span>
+<input id="date" type="date">
+</div>
+
+<div class="input-group">
+<span class="icon">⏰</span>
+<input id="time" type="time">
+</div>
+
+<div class="input-group">
+<span class="icon">👥</span>
+<select id="guests">
+<option value="">Select Guests</option>
+<option>1 Guest</option>
+<option>2 Guests</option>
+<option>3 Guests</option>
+<option>4 Guests</option>
+</select>
+</div>
+
+<h3 class="table-title">Select Table</h3>
+
+<div class="tables">
+<div class="table">T1</div>
+<div class="table">T2</div>
+<div class="table">T3</div>
+<div class="table">T4</div>
+<div class="table">T5</div>
+<div class="table">T6</div>
+</div>
+
+<button onclick="reserve()">Reserve Table</button>
+
+<p id="msg" class="message"></p>
+
+</div>
+
+</div>
+
+<div id="success" class="success">
+✅ Reservation Confirmed!
+</div>
+
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"
+
+// 🔥 CONFIG
+const firebaseConfig = {
+apiKey:"AIzaSyAyKFb5ZONZV0pcUhUX2VgoM4zZ_OgxKqY",
+authDomain:"rika-noir.firebaseapp.com",
+projectId:"rika-noir",
+storageBucket:"rika-noir.firebasestorage.app",
+messagingSenderId:"828486617893",
+appId:"1:828486617893:web:c4f39b09f4996b42c528cc"
+}
+
+// INIT
+const app = initializeApp(firebaseConfig)
+const db = getFirestore(app)
+const auth = getAuth(app)
+
+let selectedTable=""
+
+// 🔥 TABLE SELECT
+document.querySelectorAll(".table").forEach(t=>{
+t.onclick=()=>{
+document.querySelectorAll(".table").forEach(a=>a.classList.remove("selected"))
+t.classList.add("selected")
+selectedTable=t.innerText
+}
+})
+
+// 🔥 RESERVE FUNCTION
+window.reserve = async function(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let date=document.getElementById("date").value
+let time=document.getElementById("time").value
+let guests=document.getElementById("guests").value
+let msg=document.getElementById("msg")
+
+if(!name || !phone || !date || !time || !guests){
+msg.style.color="orange"
+msg.innerText="Please fill all fields"
+return
+}
+
+if(selectedTable===""){
+msg.style.color="orange"
+msg.innerText="Please select a table"
+return
+}
+
+// 🔐 LOGIN CHECK
+let user = auth.currentUser
+if(!user){
+msg.style.color="red"
+msg.innerText="Please login first"
+return
+}
+
+if(!confirm("Confirm reservation?")){
+return
+}
+
+try{
+
+await addDoc(collection(db,"reservations"),{
+
+name,
+phone,
+date,
+time,
+guests,
+table:selectedTable,
+status:"pending",
+
+userId:user.uid,
+email:user.email,
+
+createdAt:new Date()
+
+})
+
+// SUCCESS UI
+msg.innerText=""
+document.getElementById("success").style.display="block"
+
+setTimeout(()=>{
+document.getElementById("success").style.display="none"
+},3000)
+
+// CLEAR FORM
+document.getElementById("name").value=""
+document.getElementById("phone").value=""
+document.getElementById("date").value=""
+document.getElementById("time").value=""
+document.getElementById("guests").value=""
+selectedTable=""
+document.querySelectorAll(".table").forEach(a=>a.classList.remove("selected"))
+
+}catch(err){
+
+msg.style.color="red"
+msg.innerText="Reservation failed"
+
+console.log(err)
+
+}
+
+}
+function goMenu(){
+window.location.href = "menu.html";
+}
+</script>
+
+
+</body>
+</html>
+
